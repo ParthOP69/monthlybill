@@ -373,12 +373,6 @@ tbody td { padding: 0; vertical-align: middle; }
 /* ═══════════════════════════════════════════
    LOADING OVERLAY
 ═══════════════════════════════════════════ */
-.loading-row td {
-  padding: 32px;
-  text-align: center;
-  color: var(--grey-500);
-  font-size: .85rem;
-}
 .spinner {
   display: inline-block;
   width: 18px; height: 18px;
@@ -390,6 +384,59 @@ tbody td { padding: 0; vertical-align: middle; }
   vertical-align: middle;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ═══════════════════════════════════════════
+   FULLSCREEN LOADING OVERLAY
+═══════════════════════════════════════════ */
+#loadingOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 42, 74, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  opacity: 1;
+  transition: opacity .25s ease;
+}
+#loadingOverlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.overlay-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 36px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  min-width: 220px;
+}
+.overlay-spinner {
+  width: 48px; height: 48px;
+  border: 4px solid var(--grey-100);
+  border-top-color: var(--saffron);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+.overlay-label {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: .01em;
+}
+.overlay-sub {
+  font-size: .78rem;
+  color: var(--grey-500);
+  margin-top: -8px;
+}
 
 /* ═══════════════════════════════════════════
    SCREEN: RESPONSIVE
@@ -498,6 +545,15 @@ tbody td { padding: 0; vertical-align: middle; }
 </head>
 <body>
 
+<!-- ─── FULLSCREEN LOADING OVERLAY ───────── -->
+<div id="loadingOverlay">
+  <div class="overlay-card">
+    <div class="overlay-spinner"></div>
+    <div class="overlay-label">Loading data…</div>
+    <div class="overlay-sub" id="overlaySubText">Fetching from Google Sheets</div>
+  </div>
+</div>
+
 <!-- ─── HEADER ─────────────────────────── -->
 <header class="app-header">
   <div class="tricolor-bar"></div>
@@ -570,11 +626,7 @@ tbody td { padding: 0; vertical-align: middle; }
           </tr>
         </thead>
         <tbody id="tableBody">
-          <tr class="loading-row" id="loadingRow">
-            <td colspan="6">
-              <span class="spinner"></span> Loading data…
-            </td>
-          </tr>
+
         </tbody>
       </table>
     </div>
@@ -613,7 +665,7 @@ tbody td { padding: 0; vertical-align: middle; }
 /* ────────────────────────────────────────────
    CONFIG — paste your deployed Web App URL here
 ──────────────────────────────────────────── */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5tG19Ru3O1Uh15hMG-uEpltZs-cVMyFyoDjT_wo0QmOgulNihigtil2un8mvzhw03/exec";
+const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE";
 
 /* ────────────────────────────────────────────
    STATE
@@ -768,14 +820,32 @@ function onMonthChange() {
 }
 
 /* ────────────────────────────────────────────
+   LOADING OVERLAY
+──────────────────────────────────────────── */
+function showOverlay(label, sub) {
+  const el = document.getElementById('loadingOverlay');
+  el.style.display = '';
+  el.offsetHeight; // force reflow so transition works
+  document.querySelector('.overlay-label').textContent = label || 'Loading…';
+  document.getElementById('overlaySubText').textContent = sub || '';
+  el.classList.remove('hidden');
+}
+function hideOverlay() {
+  const el = document.getElementById('loadingOverlay');
+  el.classList.add('hidden');
+  setTimeout(() => { if (el.classList.contains('hidden')) el.style.display = 'none'; }, 300);
+}
+
+/* ────────────────────────────────────────────
    FETCH DATA
 ──────────────────────────────────────────── */
 async function fetchData() {
+  showOverlay('Loading data…', 'Fetching from Google Sheets');
   if (!SCRIPT_URL || SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE') {
     // Demo mode — start with blank table
-    document.getElementById('loadingRow') && (document.getElementById('tableBody').innerHTML = '');
+    setTimeout(() => hideOverlay(), 600);
     renderTable([]);
-    setStatus('Demo mode (no script URL)', '');
+    setStatus('Demo mode — paste your Script URL', '');
     return;
   }
 
@@ -785,16 +855,16 @@ async function fetchData() {
   try {
     const res = await fetch(`${SCRIPT_URL}?tab=${encodeURIComponent(tab)}`);
     const json = await res.json();
-    document.getElementById('loadingRow') && (document.getElementById('tableBody').innerHTML = '');
     renderTable(json.rows || []);
+    hideOverlay();
     if ((json.rows || []).length > 0) {
       setStatus('Loaded', 'saved');
     } else {
-      setStatus('New month — no data yet', '');
+      setStatus('New month — no entries yet', '');
     }
   } catch (e) {
-    document.getElementById('tableBody').innerHTML = '';
     renderTable([]);
+    hideOverlay();
     setStatus('Load failed', 'error');
     showToast('Could not load data. Check your Script URL.', 'error');
     console.error(e);
