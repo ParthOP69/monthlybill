@@ -471,23 +471,10 @@ tbody td { padding: 0; vertical-align: middle; }
     padding-bottom: 10pt;
     border-bottom: 2pt solid #000;
   }
-  .print-header .ph-school {
-    font-family: 'Noto Serif', Georgia, serif;
-    font-size: 16pt;
-    font-weight: 700;
-    color: #000;
-    letter-spacing: .02em;
-  }
-  .print-header .ph-title {
-    font-size: 12pt;
-    font-weight: 600;
-    margin-top: 3pt;
-    color: #000;
-  }
   .print-header .ph-month {
-    font-size: 10pt;
+    font-size: 11pt;
     color: #333;
-    margin-top: 2pt;
+    font-weight: 500;
   }
 
   table { width: 100%; border-collapse: collapse; font-size: 10pt; }
@@ -527,13 +514,7 @@ tbody td { padding: 0; vertical-align: middle; }
     font-size: 11pt;
     font-weight: 700;
   }
-  .print-footer .pf-sign {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 30pt;
-    font-size: 9pt;
-  }
-  .print-footer .pf-sign span { border-top: .5pt solid #000; padding-top: 3pt; min-width: 140pt; text-align: center; }
+
 
   .table-footer { display: none !important; }
 }
@@ -572,8 +553,6 @@ tbody td { padding: 0; vertical-align: middle; }
 
 <!-- ─── PRINT HEADER (hidden on screen) ── -->
 <div class="print-header" id="printHeader">
-  <div class="ph-school" id="printSchoolName"></div>
-  <div class="ph-title">Monthly Expense Register</div>
   <div class="ph-month" id="printMonthYear"></div>
 </div>
 
@@ -648,11 +627,6 @@ tbody td { padding: 0; vertical-align: middle; }
 <!-- ─── PRINT FOOTER (hidden on screen) ── -->
 <div class="print-footer" id="printFooter">
   <div class="pf-total" id="printTotal"></div>
-  <div class="pf-sign">
-    <span>Prepared by</span>
-    <span>Verified by</span>
-    <span>Principal</span>
-  </div>
 </div>
 
 <!-- ─── TOAST ──────────────────────────── -->
@@ -722,7 +696,6 @@ function setStatus(text, cls) {
 function syncPrintHeader() {
   const sn = document.getElementById('schoolName').textContent.trim() || 'School Name';
   // school name is hardcoded
-  document.getElementById('printSchoolName').textContent = sn;
   const tab = getTab().replace('-', ' ');
   document.getElementById('printMonthYear').textContent = 'Month: ' + tab;
 }
