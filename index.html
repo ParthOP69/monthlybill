@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>School Expense Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@400;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
 /* ═══════════════════════════════════════════
    TOKENS
@@ -117,6 +117,44 @@ body {
 .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 .month-label { font-size: .8rem; color: var(--grey-500); font-weight: 500; white-space: nowrap; }
+
+/* ── BILINGUAL LABELS ── */
+.mr {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: .78em;
+  color: rgba(255,255,255,.5);
+  display: block;
+  font-weight: 400;
+  margin-top: 1px;
+  letter-spacing: 0;
+}
+/* Marathi sub-label in navy context */
+.mr-dark {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: .78em;
+  color: var(--grey-500);
+  display: block;
+  font-weight: 400;
+  margin-top: 1px;
+}
+/* Inline marathi beside english — for buttons, labels */
+.mr-inline {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: .82em;
+  opacity: .75;
+  font-weight: 400;
+}
+/* Table header marathi */
+.mr-th {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-size: .68em;
+  display: block;
+  opacity: .7;
+  font-weight: 400;
+  margin-top: 1px;
+  letter-spacing: 0;
+  text-transform: none;
+}
 
 select.month-sel, select.year-sel {
   font-family: var(--font-ui);
@@ -590,8 +628,8 @@ tfoot { display: table-footer-group; }
 <div id="loadingOverlay">
   <div class="overlay-card">
     <div class="overlay-spinner"></div>
-    <div class="overlay-label">Loading data…</div>
-    <div class="overlay-sub" id="overlaySubText">Fetching from Google Sheets</div>
+    <div class="overlay-label">Loading data… <span style="font-family:'Noto Sans Devanagari',sans-serif;font-size:.85em;font-weight:400">/ माहिती लोड होत आहे</span></div>
+    <div class="overlay-sub" id="overlaySubText">Fetching from Google Sheets / Google Sheets मधून आणत आहे</div>
   </div>
 </div>
 
@@ -601,12 +639,12 @@ tfoot { display: table-footer-group; }
   <div class="header-inner">
     <div class="header-logo">📒</div>
     <div class="header-text">
-      <h1>School Expense Ledger</h1>
-      <p>Monthly cash book — vendor, shop &amp; reimbursement register</p>
+      <h1>School Expense Ledger <span class="mr">शाळा खर्च खातेवही</span></h1>
+      <p>Monthly cash book — vendor, shop &amp; reimbursement register <span style="font-family:'Noto Sans Devanagari',sans-serif;font-size:.9em;opacity:.8">/ मासिक रोखवही</span></p>
     </div>
     <div class="header-actions">
-      <button class="btn btn-secondary btn-sm" onclick="printLedger()">🖨 Print</button>
-      <button class="btn btn-primary btn-sm" id="saveBtn" onclick="saveData()">💾 Save</button>
+      <button class="btn btn-secondary btn-sm" onclick="printLedger()">🖨 Print <span class="mr-inline">/ छपाई</span></button>
+      <button class="btn btn-primary btn-sm" id="saveBtn" onclick="saveData()">💾 Save <span class="mr-inline">/ जतन करा</span></button>
     </div>
   </div>
 </header>
@@ -623,20 +661,20 @@ tfoot { display: table-footer-group; }
     <!-- Toolbar -->
     <div class="toolbar">
       <div class="toolbar-left">
-        <span class="month-label">Month:</span>
+        <span class="month-label">Month: <span class="mr-inline" style="font-size:.9em">/ महिना</span></span>
         <select class="month-sel" id="monthSel" onchange="onMonthChange()">
-          <option value="January">January</option>
-          <option value="February">February</option>
-          <option value="March">March</option>
-          <option value="April">April</option>
-          <option value="May">May</option>
-          <option value="June" selected>June</option>
-          <option value="July">July</option>
-          <option value="August">August</option>
-          <option value="September">September</option>
-          <option value="October">October</option>
-          <option value="November">November</option>
-          <option value="December">December</option>
+          <option value="January">January / जानेवारी</option>
+          <option value="February">February / फेब्रुवारी</option>
+          <option value="March">March / मार्च</option>
+          <option value="April">April / एप्रिल</option>
+          <option value="May">May / मे</option>
+          <option value="June" selected>June / जून</option>
+          <option value="July">July / जुलै</option>
+          <option value="August">August / ऑगस्ट</option>
+          <option value="September">September / सप्टेंबर</option>
+          <option value="October">October / ऑक्टोबर</option>
+          <option value="November">November / नोव्हेंबर</option>
+          <option value="December">December / डिसेंबर</option>
         </select>
         <select class="year-sel" id="yearSel" onchange="onMonthChange()"></select>
         <span class="status-tag" id="statusTag">Not saved</span>
@@ -648,7 +686,7 @@ tfoot { display: table-footer-group; }
 
     <!-- School Name -->
     <div class="school-banner">
-      <span class="school-name-static" id="schoolName">Shri. Chatrapati Shivaji Highschool Jasai</span>
+      <span class="school-name-static" id="schoolName">Shri. Chatrapati Shivaji Highschool Jasai<span style="display:block;font-family:'Noto Sans Devanagari',sans-serif;font-size:.82em;font-weight:500;color:var(--grey-500);margin-top:2px">श्री. छत्रपती शिवाजी हायस्कूल जासई</span></span>
     </div>
 
     <!-- Table -->
@@ -656,11 +694,11 @@ tfoot { display: table-footer-group; }
       <table id="ledgerTable">
         <thead>
           <tr>
-            <th>Sr. No</th>
-            <th>Name</th>
-            <th>Details / Purpose</th>
-            <th style="min-width:120px">Amount (₹)</th>
-            <th class="col-sig" style="min-width:130px">Signature</th>
+            <th>Sr. No<span class="mr-th">क्र.</span></th>
+            <th>Name<span class="mr-th">नाव</span></th>
+            <th>Details / Purpose<span class="mr-th">तपशील / कारण</span></th>
+            <th style="min-width:120px">Amount (₹)<span class="mr-th">रक्कम (₹)</span></th>
+            <th class="col-sig" style="min-width:130px">Signature<span class="mr-th">स्वाक्षरी</span></th>
             <th style="width:44px"></th>
           </tr>
         </thead>
@@ -673,10 +711,10 @@ tfoot { display: table-footer-group; }
     <!-- Footer -->
     <div class="table-footer">
       <button class="btn btn-secondary" onclick="addRow()">
-        <span style="font-size:1.1em">＋</span> Add Entry
+        <span style="font-size:1.1em">＋</span> Add Entry <span class="mr-inline">/ नोंद जोडा</span>
       </button>
       <div class="total-display">
-        <span class="total-label">Total</span>
+        <span class="total-label">Total <span class="mr-inline" style="font-size:.9em;color:var(--grey-400)">/ एकूण</span></span>
         <span class="total-amount" id="totalDisplay">₹0.00</span>
       </div>
     </div>
@@ -699,7 +737,7 @@ tfoot { display: table-footer-group; }
 /* ────────────────────────────────────────────
    CONFIG — paste your deployed Web App URL here
 ──────────────────────────────────────────── */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5tG19Ru3O1Uh15hMG-uEpltZs-cVMyFyoDjT_wo0QmOgulNihigtil2un8mvzhw03/exec";
+const SCRIPT_URL = "YOUR_WEB_APP_URL_HERE";
 
 /* ────────────────────────────────────────────
    STATE
@@ -757,7 +795,7 @@ function syncPrintHeader() {
   const sn = document.getElementById('schoolName').textContent.trim() || 'School Name';
   // school name is hardcoded
   const tab = getTab().replace('-', ' ');
-  document.getElementById('printMonthYear').textContent = 'Month: ' + tab;
+  document.getElementById('printMonthYear').textContent = 'Month / महिना: ' + tab;
 }
 
 /* ────────────────────────────────────────────
@@ -772,7 +810,7 @@ function renderTable(data) {
     tbody.innerHTML = `<tr><td colspan="6">
       <div class="empty-state">
         <div class="empty-icon">📋</div>
-        <p>No entries yet. Click <strong>＋ Add Entry</strong> to begin.</p>
+        <p>No entries yet. Click <strong>＋ Add Entry</strong> to begin.<br><span style="font-family:'Noto Sans Devanagari',sans-serif;font-size:.9em;color:var(--grey-400)">अद्याप कोणत्याही नोंदी नाहीत. सुरू करण्यासाठी <strong>＋ नोंद जोडा</strong> वर क्लिक करा.</span></p>
       </div>
     </td></tr>`;
     updateTotal();
@@ -791,10 +829,10 @@ function buildRow(row, idx) {
 
   tr.innerHTML = `
     <td class="cell-srno">${idx + 1}</td>
-    <td><input class="cell-input" type="text" placeholder="Name / Shop / Employee"
+    <td><input class="cell-input" type="text" placeholder="Name / Shop / Employee — नाव / दुकान / कर्मचारी"
                value="${esc(row.name || '')}"
                oninput="updateRow(${idx},'name',this.value)" /></td>
-    <td><input class="cell-input" type="text" placeholder="Details or purpose"
+    <td><input class="cell-input" type="text" placeholder="Details or purpose — तपशील किंवा कारण"
                value="${esc(row.details || '')}"
                oninput="updateRow(${idx},'details',this.value)" /></td>
     <td class="cell-amount"><input class="cell-input" type="number" placeholder="0.00"
@@ -813,13 +851,13 @@ function esc(str) {
 
 function updateRow(idx, field, val) {
   if (rows[idx]) rows[idx][field] = val;
-  setStatus('Unsaved changes', '');
+  setStatus('Unsaved changes / न जतन केलेले बदल', '');
 }
 
 function updateTotal() {
   const total = rows.reduce((s, r) => s + (parseFloat(r.amount) || 0), 0);
   document.getElementById('totalDisplay').textContent = fmtCurrency(total);
-  document.getElementById('printTotal').textContent = 'Total Amount: ' + fmtCurrency(total);
+  document.getElementById('printTotal').textContent = 'Total Amount / एकूण रक्कम: ' + fmtCurrency(total);
 }
 
 /* ────────────────────────────────────────────
@@ -835,13 +873,13 @@ function addRow() {
     const inp = lastRow.querySelector('.cell-input');
     if (inp) inp.focus();
   }
-  setStatus('Unsaved changes', '');
+  setStatus('Unsaved changes / न जतन केलेले बदल', '');
 }
 
 function deleteRow(idx) {
   rows.splice(idx, 1);
   renderTable(rows);
-  setStatus('Unsaved changes', '');
+  setStatus('Unsaved changes / न जतन केलेले बदल', '');
 }
 
 /* ────────────────────────────────────────────
@@ -873,12 +911,12 @@ function hideOverlay() {
    FETCH DATA
 ──────────────────────────────────────────── */
 async function fetchData() {
-  showOverlay('Loading data…', 'Fetching from Google Sheets');
+  showOverlay('Loading data… / माहिती लोड होत आहे', 'Fetching from Google Sheets / Google Sheets मधून आणत आहे');
   if (!SCRIPT_URL || SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE') {
     // Demo mode — start with blank table
     setTimeout(() => hideOverlay(), 600);
     renderTable([]);
-    setStatus('Demo mode — paste your Script URL', '');
+    setStatus('Demo mode — paste your Script URL / डेमो मोड', '');
     return;
   }
 
@@ -891,15 +929,15 @@ async function fetchData() {
     renderTable(json.rows || []);
     hideOverlay();
     if ((json.rows || []).length > 0) {
-      setStatus('Loaded', 'saved');
+      setStatus('Loaded / लोड झाले ✓', 'saved');
     } else {
-      setStatus('New month — no entries yet', '');
+      setStatus('New month / नवीन महिना — no entries yet / नोंदी नाहीत', '');
     }
   } catch (e) {
     renderTable([]);
     hideOverlay();
-    setStatus('Load failed', 'error');
-    showToast('Could not load data. Check your Script URL.', 'error');
+    setStatus('Load failed / लोड अयशस्वी', 'error');
+    showToast('Could not load data / माहिती लोड झाली नाही. Check Script URL.', 'error');
     console.error(e);
   }
 }
@@ -909,7 +947,7 @@ async function fetchData() {
 ──────────────────────────────────────────── */
 async function saveData() {
   if (!SCRIPT_URL || SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE') {
-    showToast('Please set your SCRIPT_URL first.', 'error');
+    showToast('Please set your SCRIPT_URL first. / आधी Script URL टाका.', 'error');
     return;
   }
 
@@ -931,7 +969,7 @@ async function saveData() {
   rows = payload.map(r => ({ name: r.name, details: r.details, amount: r.amount }));
 
   const tab = getTab();
-  setStatus('Saving…', 'saving');
+  setStatus('Saving… / जतन होत आहे…', 'saving');
   document.getElementById('saveBtn').disabled = true;
 
   try {
@@ -944,12 +982,12 @@ async function saveData() {
     if (json.success) {
       const now = new Date();
       setStatus(`Saved ${now.toLocaleTimeString()}`, 'saved');
-      showToast('✓ Saved to Google Sheets', 'success');
+      showToast('✓ Saved to Google Sheets / Google Sheets मध्ये जतन झाले', 'success');
     } else {
       throw new Error(json.error || 'Unknown error');
     }
   } catch (e) {
-    setStatus('Save failed', 'error');
+    setStatus('Save failed / जतन अयशस्वी', 'error');
     showToast('Save failed: ' + e.message, 'error');
     console.error(e);
   } finally {
